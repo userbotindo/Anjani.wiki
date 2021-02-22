@@ -1,0 +1,1 @@
+Wiki of [Anjani](https://github.com/userbotindo/Anjani) © Copyright 2021, UserBotIndo
