@@ -26,5 +26,5 @@ class PluginClass(plugin.Plugin):
 
     @listener.on(filters=filters.regex(r"button_(.*?)"), update="callbackquery")  # This method called updates that match te regex
     async def button_callback(self, query):
-        await self.bot.client.send_message(message.chat.id, "Button Clicked")
+        await self.bot.client.send_message(query.message.chat.id, "Button Clicked")
 ```
