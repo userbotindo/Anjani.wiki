@@ -3,7 +3,7 @@
 Anjani client, the main thing to run everything.
 
 
-`Parameters:`
+`Objects:`
 
 * **client** ([~pyrogram.Client](https://docs.pyrogram.org/api/client#pyrogram.Client)) - Pyrogram Client, the main means for interacting with Telegram.
 
