@@ -15,7 +15,7 @@ After that give that class a class variable named `name` with the plugin name un
 ```python
 from anjani_bot import listener, plugin
 
-class ExamplePlugin(plugin.Plugins):
+class ExamplePlugin(plugin.Plugin):
     name = "example-plugin"
 ```
 
@@ -24,7 +24,7 @@ Then you can add your update handler inside the class
 ```python
 from anjani_bot import listener, plugin
 
-class ExamplePlugin(plugin.Plugins):
+class ExamplePlugin(plugin.Plugin):
     name = "example-plugin"
 
     @listener.on("hello")
