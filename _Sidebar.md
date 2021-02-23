@@ -1,7 +1,8 @@
 ### Must Read!
 1. [Decorators Return Value](https://github.com/userbotindo/Anjani/wiki/Update-Handler#things-to-remember)
 2. [Plugins](https://github.com/userbotindo/Anjani/wiki/Plugin-Base)
-3. [Plugin Example](https://github.com/userbotindo/Anjani/wiki/Example)
+3. [HTTP Request](https://github.com/userbotindo/Anjani/wiki/Anjani-Client#using-http-request)
+4. [Plugin Example](https://github.com/userbotindo/Anjani/wiki/Example)
 
 ### Main Method
 1. [Creating Your Plugin](https://github.com/userbotindo/Anjani/wiki/Creating-your-Plugin)
