@@ -2,8 +2,8 @@
 from anjani_bot import listener, plugin
 
 class PluginClass(plugin.Plugin):
-    name = "plugin-name"  # Mandatory variable this plugin has a help string
-    helpable = True  # You don't have to add this var if the plugin doesn't have a helper
+    name = "plugin-name"  # Mandatory variable for bot to identify each Plugins
+    helpable = True  # You don't need to add this var if the plugin doesn't have a helper
 
     # class function that don't need decorator
     # This sometimes need to simplify your main plugin
