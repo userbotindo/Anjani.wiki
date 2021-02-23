@@ -19,11 +19,7 @@ Anjani client, the main thing to run everything.
 
 * **username** (`str`) - Bot’s username.
 
-* **loaded** (list of `str`) - List of loaded plugin `name` strings.
-
 * **plugins** (List of `~anjani_bot.plugin.Plugins`) - List of all loaded plugins.
-
-* **helpable** (List of `~anjani_bot.plugin.Plugins`) - List of all loaded plugins that have help.
 
 * **http** ([~aiohttp.ClientSession](https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession)) - The aiohttp object for creating client sessions and making requests.
 
