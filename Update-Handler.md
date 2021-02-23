@@ -51,7 +51,7 @@ Unlike Pyrogram decorators, Anjani decorators return two positional arguments `T
 ```python
 from anjani_bot import listener, plugin
 
-class ExamplePlugin(plugin.Plugins):
+class ExamplePlugin(plugin.Plugin):
     name = "example-plugin"
 
     @listener.on("hello")
@@ -66,7 +66,7 @@ class ExamplePlugin(plugin.Plugins):
 ```python
 from anjani_bot import listener, plugin
 
-class ExamplePlugin(plugin.Plugins):
+class ExamplePlugin(plugin.Plugin):
     name = "example-plugin"
 
     @listener.on("uptime")
