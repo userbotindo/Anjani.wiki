@@ -1,5 +1,5 @@
 ### Must Read!
-1. [Decorators arguments](https://github.com/userbotindo/Anjani/wiki/Update-Handler#things-to-remember)
+1. [Decorators Return Value](https://github.com/userbotindo/Anjani/wiki/Update-Handler#things-to-remember)
 2. [Plugins](https://github.com/userbotindo/Anjani/wiki/Plugin-Base)
 3. [Plugin Example](https://github.com/userbotindo/Anjani/wiki/Example)
 
