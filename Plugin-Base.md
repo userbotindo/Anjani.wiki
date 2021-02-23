@@ -13,7 +13,7 @@ from anjani_bot import plugin
 
 class Misc(plugin.Plugin):
      name = "Misc"
-     helpable = True  # You don't need to add this variable if the plugin doesn't need help.
+     helpable = True  # You don't need to add this variable, if you don't want to create plugin-help.
 ```
 And based on the above variable so the keys you need to put on the Localized strings file e.g.:`en.yaml` is 
 
