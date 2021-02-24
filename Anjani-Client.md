@@ -38,6 +38,8 @@ async with self.bot.http.get('https://httpbin.org/json') as r:  # self.bot here 
 ```
 ### Note
 
-Using [requests](https://requests.readthedocs.io/en/master/) and [urllib](https://docs.python.org/3/library/urllib.html) is **NOT RECOMENDED** since it is blocking.
+- If you wan't to use aiohttp request use it from `~Anjani.http`, **DON'T CREATE A NEW SESSION** since it will close the session that already initialized and bring you to a `RuntimeError` because the session has closed.
 
-In asynchronous programming, blocking is all functions that are not `await`, but not all blocking forms are bad when it isn't blocking function excessively. Using blocking calls is inevitable, but if you block for too long then your bot will freeze since it has not stopped the function’s execution at that point to do other things.
+- Using [requests](https://requests.readthedocs.io/en/master/) and [urllib](https://docs.python.org/3/library/urllib.html) is **NOT RECOMENDED** since it is blocking.
+
+    In asynchronous programming, blocking is all functions that are not `await`, but not all blocking forms are bad when it isn't blocking function excessively. Using blocking calls is inevitable, but if you block for too long then your bot will freeze since it has not stopped the function’s execution at that point to do other things.
