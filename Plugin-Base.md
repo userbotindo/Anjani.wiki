@@ -11,7 +11,7 @@ The plugin variable will be like below.
 ```python
 from anjani_bot import plugin
 
-class Misc(plugin.Plugin):
+class MiscPlugin(plugin.Plugin):
      name = "Misc"
      helpable = True  # You don't need to add this variable, if you don't want to create plugin-help.
 ```
