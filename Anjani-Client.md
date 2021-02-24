@@ -38,6 +38,6 @@ async with self.bot.http.get('https://httpbin.org/json') as r:  # self.bot here 
 ```
 ### Note
 
-Using [Requests](https://requests.readthedocs.io/en/master/) is **NOT RECOMENDED** since it is blocking.
+Using [requests](https://requests.readthedocs.io/en/master/) and [urllib](https://docs.python.org/3/library/urllib.html) is **NOT RECOMENDED** since it is blocking.
 
-In asynchronous programming, blocking is all functions that are not `await`, but not all blocking forms are bad when it isn't blocking function excessively. If you block for too long then your bot will freeze since it has not stopped the function’s execution at that point to do other things.
+In asynchronous programming, blocking is all functions that are not `await`, but not all blocking forms are bad when it isn't blocking function excessively. Using blocking calls is inevitable, but if you block for too long then your bot will freeze since it has not stopped the function’s execution at that point to do other things.
