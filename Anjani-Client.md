@@ -3,7 +3,7 @@
 Anjani client, the main thing to run everything.
 
 
-`Objects:`
+`Members:`
 
 * **client** ([~pyrogram.Client](https://docs.pyrogram.org/api/client#pyrogram.Client)) - Pyrogram Client, the main means for interacting with Telegram.
 
@@ -21,7 +21,7 @@ Anjani client, the main thing to run everything.
 
 * **plugins** (List of `~anjani_bot.plugin.Plugins`) - List of all loaded plugins.
 
-* **http** ([~aiohttp.ClientSession](https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession)) - The aiohttp object for creating client sessions and making requests.
+* **http** ([~aiohttp.ClientSession](https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession)) - aiohttp client sessions for making HTTP requests.
 
 * **loop** ([~asyncio.AbstractEventLoop](https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.AbstractEventLoop)) - Abstract base class for asyncio-compliant event loops.
 
