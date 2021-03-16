@@ -34,6 +34,7 @@ misc-help : |
 class Example(plugin.Plugin):
     async def __on_load__(self):
         self.DB = self.bot.get_collection("USER_DB")
+        self.lock = asyncio.Lock()  # Synchronization primitives to lock threading on db update
 ```
 
 *  The `__migrate__()` (coroutine) function is used for migrating chats - when a chat is upgraded to a supergroup, the ID changes, so it is necessary to migrate it in the DB. This method takes 3 parameters instance of the class, the old chat id, and the new chat id.
@@ -45,4 +46,24 @@ class Example(plugin.Plugin):
             {'chat_id': old_chat_id},
             {"$set": {'chat_id': new_chat_id}}
         )
+```
+
+* The `__backup__()` (coroutine) function called when an admin of a chat executing `/backup` or `/restore` command. This method takes the class instance, chat_id and data(*optional*). This function **should have two conditions**, when `data` is passed and not passed(`None`). When `data` passed it means that it will insert the data to the database, data is a dict with the `plugin name` as a key. When `data` is not passed it means it want to request the data of the chat and you **must return it as a `dict`**.
+
+```python
+class Example(plugin.Plugin):
+    async def __backup__(self, chat_id, data: dict = None) -> Union[None, dict]:
+        if data and data.get(self.name):  # if data passed and plugin data exist (want to restore chat data)
+            async with self.lock:
+                await self.database.update_one(  # insert data to database
+                    {'chat_id': chat_id},
+                    {"$set": data[self.name]},  # chat data saved on plugin.name keys
+                    upsert=True
+                )
+        elif not data:  # if data not passed (want to backup chat data)
+            return await self.database.find_one(  # returns a dict
+                {'chat_id': chat_id},
+                {'_id': False}  # remove the '_id' keys (mongodb default ObjectId)
+            )
+
 ```
