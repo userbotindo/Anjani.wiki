@@ -29,7 +29,7 @@ Bellow is the string on the `en.yaml` file.
 test-string : Good {} my name is {my_name}.
 ```
 
-To parse the string,simply call the text method in this via `~anjani.text()`.
+To parse the string, simply call the text method via `~anjani.text()`.
 
 ```python
 @listener.on("test")
