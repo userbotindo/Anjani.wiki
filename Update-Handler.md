@@ -36,9 +36,9 @@ Decorator for handling updates.
 
 * update (`str`, optional) - Pass one of the update handler types to allow only a subset of updates that pass to your function. Default `"command"`
     * Option is:
-        * `"command"` -> [Anjani.Client.on_command](https://github.com/userbotindo/Anjani/blob/newBase/anjani_bot/core/client.py#L64)
-        * `"message"` -> [Anjani.Client.on_message](https://github.com/userbotindo/Anjani/blob/newBase/anjani_bot/core/client.py#L90)
-        * `"callbackquery"` -> [Anjani.Client.on_callback_query](https://github.com/userbotindo/Anjani/blob/newBase/anjani_bot/core/client.py#L115)
+        * `"command"` -> [Anjani.Client.on_command](https://github.com/userbotindo/Anjani/blob/master/anjani_bot/core/client.py#L63)
+        * `"message"` -> [Anjani.Client.on_message](https://github.com/userbotindo/Anjani/blob/master/anjani_bot/core/client.py#L85)
+        * `"callbackquery"` -> [Anjani.Client.on_callback_query](https://github.com/userbotindo/Anjani/blob/master/anjani_bot/core/client.py#L106)
 
 
 # Things to Remember!
