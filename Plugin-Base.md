@@ -192,3 +192,24 @@ class ExamplePlugin(plugin.Plugin):
                                  {"$set": data[self.name]},
                                  upsert=True)
 ```
+***
+# Things to Remember!
+
+`~Anjani` Command Handler returns 2 positional arguments:
+1. `self` The instance of the Sub Plugin Class
+2. `ctx` The instance of `~command.Context` that constructed for every command the bot received. [README](https://github.com/userbotindo/Anjani/blob/alpha/new-core/anjani/command.py#L67)
+
+If you want to use or interact with the `~pyrogram.Client` you can use as example below here.
+
+```python
+from anjani import command, plugin
+
+class ExamplePlugin(plugin.Plugin):
+    name = "Example Plugin"
+
+    async def cmd_test(self, ctx: command.Context) -> None:
+        await self.bot.client.send_message(ctx.chat.id, "Hii...")
+        # self.bot == ~Anjani
+        # self.bot.client == ~pyrogram.Client
+        # This method is strongly recomended than importing the client itself.
+```
