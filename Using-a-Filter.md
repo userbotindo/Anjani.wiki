@@ -22,8 +22,7 @@ class ExampleFilter(plugin.Plugin):
         self.log.info("Received a reply message: %s", message.reply_to_message.text)
 ```
 
-So what happens there? First we register the command `/test` with `filters.private` means the command only runs on private message (PM).  
-Then we register `on_message` listener with `filters.private` and `filters.reply`.  
+So what happens there? First we register the command `/test` with `filters.private` means the command only runs on private message (PM). Then we register `on_message` listener with `filters.private` and `filters.reply`.  
 Then if we called the command the bot will reply _"We passed the Filter!"_ then log into terminal _"Received a reply message: /test"_.
 
 For more information about using a Filter refers to Pyrogram Filter documentation [HERE](https://docs.pyrogram.org/api/filters)
