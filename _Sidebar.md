@@ -1,8 +1,9 @@
 ### Must Read!
 1. [Command Handler](https://github.com/userbotindo/Anjani/wiki/Plugin-Base#things-to-remember)
-2. [Plugins](https://github.com/userbotindo/Anjani/wiki/Plugin-Base)
-3. [HTTP Request](https://github.com/userbotindo/Anjani/wiki/Anjani#using-http-request)
-4. [Plugin Example](https://github.com/userbotindo/Anjani/wiki/Example)
+2. [Listeners](https://github.com/userbotindo/Anjani/wiki/Plugin-Base#listener-methods)
+3. [Plugins](https://github.com/userbotindo/Anjani/wiki/Plugin-Base)
+4. [HTTP Request](https://github.com/userbotindo/Anjani/wiki/Anjani#using-http-request)
+5. [Plugin Example](https://github.com/userbotindo/Anjani/wiki/Example)
 
 ### Main Method
 1. [Creating Your Own Plugin](https://github.com/userbotindo/Anjani/wiki/Creating-Your-Own-Plugin)
