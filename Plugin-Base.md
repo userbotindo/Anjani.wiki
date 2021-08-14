@@ -1,91 +1,193 @@
 ## Attributes
 
-Every plugin takes two variables named `name` and `helpable`. Define this variable on the plugin class.
+Every Custom Plugin takes two variables named `name` and `helpable`. Define this variable on the plugin class.
 
 * **name** (`str`) - This variable is to give your plugin name (Mandatory variable).
 
-* **helpable** (`bool`) - Define this variable and set it to `True` if the plugin has a helper(documentation) to the /help command.
+* **disabled** (`bool`, **optional**) - Define this to `True` if you want to disable the plugin.
+
+* **helpable** (`bool`, **optional**) - Define this variable and set it to `True` if the plugin has a helper(documentation) to the /help command.  
 If this `True` you need to add the helper string on the [Localized String File](https://github.com/userbotindo/Anjani/wiki/String-Translation#localized-strings) with `{name}-help` and `{name}-button` as the keys.
 
 The plugin variable will be like below.
 ```python
 from anjani_bot import plugin
 
-class MiscPlugin(plugin.Plugin):
-     name = "Misc"
+class ExamplePlugin(plugin.Plugin):
+     name = "Example"
      helpable = True  # You don't need to add this variable, if you don't want to create plugin-help.
 ```
-And based on the above variable so the keys you need to put on the Localized strings file e.g.:`en.yaml` is 
+And based on the above variable so the keys you need to put on the Localized strings file e.g; `en.yaml` is 
 
 ```yaml
-misc-button : Misc
-misc-help : |
-  An "odds and ends" module for small, simple commands which don't really fit anywhere.\n
+example-button : Example
+example-help : |
+  An "odds and ends" plugin for small, simple commands which don't really fit anywhere.\n
   **Commands:**
   /<some commands> : <usage>
 ```
 
 
-## Method
+## Listener Methods
+Listener is a methods that automatically called when we got an update either from Telegram or `~Anjani` itself.  
+`~Anjani` register 3 handlers into Pyrogram to interact with Telegram update:
+1. `~CallbackQueryHandler`
+   * `on_callback_query`
+2. `~InlineQueryHandler`
+   * `on_inline_query`
+3. `~MessageHandler`
+   * `on_message`
+   * `on_chat_action`
+   * `on_chat_migrate`
 
-* `__on_load__(self)` 
+Meanwhile `~Anjani` itself had 4 handlers to interact with your custom plugin:
+1. `on_load`
+2. `on_start`
+3. `on_started` This one use 2 parameters the instance of the class `self` and `start_time`: int
+4. `on_stop`
+5. `on_stopped`
 
-This `coroutine` function is called when the plugin loaded on the startup. This method only takes the class instance. You can use this to load the database collection on the plugin. This method is mainly used to fetch any MongoDB Database collection.
+We are trying our best to cover all listener documentation, if you simply confuse just ask us here in issues or simply go to our Telegram group to ask. Here is an example of what Custom Plugin we created [ExamplePlugin](https://github.com/userbotindo/Anjani/blob/alpha/new-core/anjani/custom_plugins/example.py) be sure to experiment on it!
+
+### On Load Listener
+
+This `Coroutine` function is called when the plugin loaded on the startup. This method only takes the class instance. You can use this to load the database collection on the plugin. This method is mainly used to fetch any MongoDB Database collection or just initialized some config.
 
 ```python
-class Example(plugin.Plugin):
-    async def __on_load__(self):
-        self.DB = self.bot.get_collection("USER_DB")
-        self.lock = asyncio.Lock()  # Synchronization primitives to lock threading on db update
+from typing import Optional
+
+from anjani import plugin, util
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    db: util.db.AsyncCollection
+    token: Optional[str]
+
+    async def on_load(self) -> None:
+        self.db = self.bot.db.get_collection("example")
+        self.token = self.bot.config.get("example_token")
 ```
 
+### On Chat Action Listener
 
-* `__migrate__(self, old_chat_id, new_chat_id)`
-
-This `coroutine` function is used for migrating chats - when a chat is upgraded to a supergroup, the ID changes, so it is necessary to migrate it in the DB. This method takes 3 parameters instance of the class, the old chat id, and the new chat id.
+This `Coroutine` function is used for detecting user that either joined group/chat or left. This method takes 2 parameters instance of the class and the [~pyrogram.types.Message](https://docs.pyrogram.org/api/types/Message#pyrogram.types.Message) object.
 
 **Parameters:**
 
-- **old_chat_id** (`int`) - Old chat id before migrating.
-- **new_chat_id** (`int`) - New chat id after migrated.
-
+- **message** (`~pyrogram.types.Message`) - Message object
 
 ```python
-class Example(plugin.Plugin):
-    async def __migrate__(self, old_chat_id, new_chat_id):
-        await self.DB.update_one(
-            {'chat_id': old_chat_id},
-            {"$set": {'chat_id': new_chat_id}}
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_chat_action(self, message: Message) -> None:
+        if message.new_chat_members:
+            for new_member in message.new_chat_members:
+                self.log.info("New member joined: %s", new_member.first_name)
+        else:
+            left_member = message.left_chat_member
+            self.log.info("A member just left chat: %s", left_member.first_name)
+```
+
+### On Chat Migrate Listener
+
+This `Coroutine` function is used for migrating chats - when a chat is upgraded to a supergroup, the ID changes, so it is necessary to migrate it in the DB. This method takes 2 parameters instance of the class and the [~pyrogram.types.Message](https://docs.pyrogram.org/api/types/Message#pyrogram.types.Message) object.
+
+**Parameters:**
+
+- **message** (`~pyrogram.types.Message`) - Message object
+
+```python
+# self.db is from ~on_load above example
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_chat_migrate(self, message: Message) -> None:
+        self.log.info("Migrating chat...")
+        new_chat = message.chat.id
+        old_chat = message.migrate_from_chat_id
+
+        await self.db.update_one(
+            {"chat_id": old_chat},
+            {"$set": {"chat_id": new_chat}},
+        )
+```
+It is recommended that you follow what we wrote here, but you can try out different way if you know what you are doing.
+
+### On Message Listener
+
+This `Coroutine` function is used to listen all incoming/outgoing message into the bot. This method takes 2 parameters instance of the class and the [~pyrogram.types.Message](https://docs.pyrogram.org/api/types/Message#pyrogram.types.Message) object.
+
+**Parameters:**
+
+- **message** (`~pyrogram.types.Message`) - Message object
+
+```python
+# self.db is from ~on_load above example
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_message(self, message: Message) -> None:
+        self.log.info(f"Received message: {message.text}")
+        await self.db.update_one(
+            {"_id": message.message_id}, {"$set": {"text": message.text}}, upsert=True
         )
 ```
 
-* `__backup__(self, chat_id, data=None)`
+### Plugin Backup Listener
 
-This `coroutine` function called when an admin of a chat executing both `/backup` or `/restore` commands. This function **should have two conditions**, when `data` is passed and not passed(`None`). When `data` passed it means that it will insert the data to the database, data is a dict with the `plugin name` as a key. When `data` is not passed it means it want to request the data of the chat and you **must return it as a `dict`**.
+This `Coroutine` function called when an admin of a chat executing `/backup` commands. This function must return a Dict take a look of what we wrote below and be sure to follow it. But again if you know what you are doing you fine.
 
 **Parameters:**
 
 - **chat_id** (`int`) - Chat id of the backup requested.
-- **data** (`Optional[dict]`) - Whether the function want to backup or restore. Contain a representation of the chat data as dictionary and `plugin.name` as the key.
-
-**Raises:**
-
-- **BackupError** - Invalid returns data type.
 
 ```python
-class Example(plugin.Plugin):
-    async def __backup__(self, chat_id, data: dict = None) -> Union[None, dict]:
-        if data and data.get(self.name):  # if data passed and plugin data exist (want to restore chat data)
-            async with self.lock:
-                await self.database.update_one(  # insert data to database
-                    {'chat_id': chat_id},
-                    {"$set": data[self.name]},  # chat data saved on plugin.name keys
-                    upsert=True
-                )
-        elif not data:  # if data not passed (want to backup chat data)
-            return await self.database.find_one(  # returns the data from database
-                {'chat_id': chat_id},
-                {'_id': False}  # remove the '_id' keys (mongodb default ObjectId)
-            )
+# self.db is from ~on_load above example
+from typing import Any, MutableMapping
 
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_plugin_backup(self, chat_id: int) -> MutableMapping[str, Any]:
+        """Dispatched when /backup command is Called"""
+        self.log.info("Backing up data plugin: %s", self.name)
+        data = await self.db.find_one({"chat_id": chat_id}, {"_id": False})
+        if not data:
+            return {}
+
+        return {self.name: data}
+```
+
+### Plugin Restore Listener
+
+This `Coroutine` function called when an admin of a chat executing `/restore` commands.
+
+**Parameters:**
+
+- **chat_id** (`int`) - Chat id of the restore target.
+- **data** (`Dict`) - The data you got from file after executing `/backup` command.
+
+```python
+# self.db is from ~on_load above example
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_plugin_restore(self, chat_id: int, data: MutableMapping[str, Any]) -> None:
+        """Dispatched when /restore command is Called"""
+        self.log.info("Restoring data plugin: %s", self.name)
+        await self.db.update_one({"chat_id": chat_id},
+                                 {"$set": data[self.name]},
+                                 upsert=True)
 ```
