@@ -1,11 +1,12 @@
 ## Database
-Anjani uses MongoDB with [Motor](https://motor.readthedocs.io/en/stable/index.html) an asynchronous Python driver for MongoDB.
+`~Anjani` uses our own implementation of MongoDB to fit our need of asynchronous methods and annotation.  
+It's almost the same like [Motor](https://motor.readthedocs.io/en/stable/) but some methods were built different and removed.
 
 ***
 
 ## Fetching The Database
 
-`~Anjani.get_collection()`
+`~Anjani.db.get_collection()`
 
 Get collection from the database.
 
@@ -17,20 +18,24 @@ Get collection from the database.
 ## Example
 
 ```python
-from anjani_bot import listener, plugin
+from typing import Any, MutableMapping
 
-class TestDB(plugin.Plugin):
-    name = "test-db"
+from anjani import command, plugin
 
-    # It's recomended to load DataBase on __on_load__
+class ExampleDB(plugin.Plugin):
+    name = "Example DB"
+
+    # It's recomended to load DataBase on on_load
     # this method executed when the plugin is loaded
-    async def __on_load__(self):
+    async def on_load(self) -> None:
         self.db_collection = self.bot.get_collection("<COLLECTION_NAME>")
 
+    async def get_data(self, key: str, value: Any) -> MutableMapping[str, Any]:
+        return await self.db_collection.find_one({key: value})
 
-   async def get_data(self, value) -> dict:
-        data = await self.db_collection.find_one({'some_key': value})
-        return data
-
+    async def cmd_fetchdb(self, ctx: command.Context) -> None:
+        data = await self.get_data("chat_id", ctx.chat.id)
+        self.log.info(data)
+        return "Fetched database complete"
 ```
 
