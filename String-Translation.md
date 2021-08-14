@@ -1,11 +1,11 @@
 ## Localized strings
 
-As Anjani supports multi-language, localized string placed on `anjani_bot/core/language/` with a `.yml` file.
+As Anjani supports multi-language, localized string placed on `language/` with a `.yml` file.
 
 
 ## Use Localized Strings
 
-`~Anjani.text()`:
+`~plugin.Plugin.text()`:
 
 Parse the string with the user language setting. Return English string in case other language doesn't have the string requested.
 
@@ -32,9 +32,15 @@ test-string : Good {} my name is {my_name}.
 To parse the string, simply call the text method via `~anjani.text()`.
 
 ```python
-@listener.on("test")
-async def testing(self, message):
-    text = await self.bot.text(message.chat.id, "test-string", "morning", my_name="Anjani")
-    await message.reply_text(text)
-    # Message replied here will be "Good morning my name is Anjani."
+from anjani import command, plugin
+
+
+class ExampleText(plugin.Plugin):
+    name = "Example Text"
+
+    async def cmd_test(self, ctx: command.Context) -> str:
+        return await self.text(
+            ctx.chat.id, "test-string", "morning", my_name="Anjani"
+        )
+        # The Message text will be "Good morning my name is Anjani."
 ```
