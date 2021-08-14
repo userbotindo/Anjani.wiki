@@ -8,6 +8,6 @@
 1. [Creating Your Own Plugin](https://github.com/userbotindo/Anjani/wiki/Creating-Your-Own-Plugin)
 
 ### Bot references
-1. [Anjani Client](https://github.com/userbotindo/Anjani/wiki/Anjani)
+1. [Anjani](https://github.com/userbotindo/Anjani/wiki/Anjani)
 2. [Translation](https://github.com/userbotindo/Anjani/wiki/String-Translation)
 3. [Database](https://github.com/userbotindo/Anjani/wiki/Database)
