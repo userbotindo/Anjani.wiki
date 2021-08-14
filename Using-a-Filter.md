@@ -24,6 +24,6 @@ class ExampleFilter(plugin.Plugin):
 
 So what happens there? First we register the command `/test` with `filters.private` means the command only runs on private message (PM).  
 Then we register `on_message` listener with `filters.private` and `filters.reply`.  
-Then if we called the command the bot will reply _"We passed the Filter!"_ then log into terminal _"Received a reply message: We passed the Filter!"_.
+Then if we called the command the bot will reply _"We passed the Filter!"_ then log into terminal _"Received a reply message: /test"_.
 
 For more information about using a Filter refers to Pyrogram Filter documentation [HERE](https://docs.pyrogram.org/api/filters)
