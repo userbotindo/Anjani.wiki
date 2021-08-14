@@ -14,8 +14,8 @@ from anjani import command, listener, plugin
 class ExampleFilter(plugin.Plugin):
 
     @command.filters(filters.private)
-    async def cmd_test(self, ctx: command.Context) -> str:
-        return "We passed the Filter!"
+    async def cmd_test(self, ctx: command.Context) -> None:
+        await ctx.respond("We passed the Filter!", quote=True)
 
     @listener.filters(filters.private & filters.reply)
     async def on_message(self, message: Message) -> None:
