@@ -16,6 +16,8 @@ class ExamplePlugin(plugin.Plugin):
 
 For more information about Class you can read [here](https://docs.python.org/3/tutorial/classes.html)
 
+Be sure to create a pull request if you already created a Custom Plugin! We grow together.
+
 #### Adding a Command Handler To The Plugin
 
 If you are not fan of annotating your code you simply don't need to import anything to register the command,  
