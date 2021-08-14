@@ -70,6 +70,25 @@ class ExamplePlugin(plugin.Plugin):
         self.token = self.bot.config.get("example_token")
 ```
 
+### On Callback Query Listener
+
+This `Coroutine` function is used for detecting user that clicked the button. This method takes 2 parameters instance of the class and the [~pyrogram.types.CallbackQuery](https://docs.pyrogram.org/api/types/CallbackQuery#pyrogram.types.CallbackQuery) object.
+
+**Parameters:**
+
+- **query** (`~pyrogram.types.CallbackQuery`) - CallbackQuery object
+
+```python
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_callback_query(self, query: CallbackQuery) -> None:
+        self.log.info("Button clicked: %s", query.data)
+        await query.answer("You clicked the button!")
+```
+
 ### On Chat Action Listener
 
 This `Coroutine` function is used for detecting user that either joined group/chat or left. This method takes 2 parameters instance of the class and the [~pyrogram.types.Message](https://docs.pyrogram.org/api/types/Message#pyrogram.types.Message) object.
