@@ -5,7 +5,7 @@ As Anjani supports multi-language, localized string placed on `language/` with a
 
 ## Use Localized Strings
 
-`~plugin.Plugin.text()`:
+`~Plugin.text()`:
 
 Parse the string with the user language setting. Return English string in case other language doesn't have the string requested.
 
@@ -29,7 +29,7 @@ Bellow is the string on the `en.yaml` file.
 test-string : Good {} my name is {my_name}.
 ```
 
-To parse the string, simply call the text method via `~anjani.text()`.
+To parse the string, simply call the text method via Plugin instance `~Plugin.text()`.
 
 ```python
 from anjani import command, plugin
