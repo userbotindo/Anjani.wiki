@@ -8,6 +8,7 @@
 
 ### Bot references
 1. [Anjani](https://github.com/userbotindo/Anjani/wiki/Anjani)
-2. [Translation](https://github.com/userbotindo/Anjani/wiki/String-Translation)
-3. [Database](https://github.com/userbotindo/Anjani/wiki/Database)
-4. [Creating Your Own Plugin](https://github.com/userbotindo/Anjani/wiki/Creating-Your-Own-Plugin)
+2. [Context](https://github.com/userbotindo/Anjani/wiki/Context)
+3. [Translation](https://github.com/userbotindo/Anjani/wiki/String-Translation)
+4. [Database](https://github.com/userbotindo/Anjani/wiki/Database)
+5. [Creating Your Own Plugin](https://github.com/userbotindo/Anjani/wiki/Creating-Your-Own-Plugin)
