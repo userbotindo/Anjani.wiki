@@ -1,5 +1,24 @@
 # Commands
 
+Anjani Command Handler returns 2 positional arguments:
+1. self The instance of the Sub Plugin Class
+2. [ctx](https://github.com/userbotindo/Anjani/wiki/Context) The instance of `~command.Context` that constructed for every command the bot received.
+
+If you want to use or interact with the `~pyrogram.Client` you can use as example below here.
+
+```python
+from anjani import command, plugin
+
+class ExamplePlugin(plugin.Plugin):
+    name = "Example Plugin"
+
+    async def cmd_test(self, ctx: command.Context) -> None:
+        await self.bot.client.send_message(ctx.chat.id, "Hii...")
+        # self.bot == ~Anjani
+        # self.bot.client == ~pyrogram.Client
+        # This method is strongly recomended than importing the client itself.
+```
+
 Commands are defined by attaching it to a regular Python function. The command is invoked by the user who send a message similar to the function name.
 For example, in the given command:
 ```python
@@ -7,9 +26,6 @@ async def cmd_hi(self, ctx):
     await ctx.respond("Hello")
 ```
 so that the command will invoked when a user send a `/hi`.
-
-Since a command needs to be inside a class.
-A command must always have at least two parameter, `self` the plugin instance as the first and `ctx` which is the Context as the second one.
 
 
 ## Parameters
