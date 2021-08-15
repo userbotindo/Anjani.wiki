@@ -25,7 +25,7 @@ async def cmd_test(self, ctx, arg):
 ```
 ![positional parameters](https://telegra.ph/file/1d61f5e9d6118d457f722.jpg)
 
-There are no limitation on this kind of parameter. You can have it as much as you want. The parameter is default to `NoneType` if the command message have no argument.
+There are no limitation on this kind of parameter. You can have it as much as you want. The parameter is default to `NoneType` if the command message have no argument. You can also assign a [default value](https://github.com/userbotindo/Anjani/wiki/Commands#default-value) to the parameters.
 
 ### Keyword-Only Arguments
 
