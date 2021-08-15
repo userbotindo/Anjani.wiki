@@ -1,7 +1,7 @@
 # Commands
 
 Anjani Command Handler returns 2 positional arguments:
-1. self The instance of the Sub Plugin Class
+1. `self` The instance of the Sub Plugin Class
 2. [ctx](https://github.com/userbotindo/Anjani/wiki/Context) The instance of `~command.Context` that constructed for every command the bot received.
 
 If you want to use or interact with the `~pyrogram.Client` you can use as example below here.
@@ -52,7 +52,7 @@ async def cmd_test(self, ctx, *, arg):
 ```
 ![Keyword-Only Arguments](https://telegra.ph/file/720d46bd8262990374de4.jpg)
 
-By default, the Keyword-Only arguments are stripped from whitespace. Because of that the parameter is default to empty `string` (`""`) unlike the positional parameters. And take a note that ## you can **only have one** keyword-only argument for each command.
+By default, the Keyword-Only arguments are stripped from whitespace. Because of that the parameter is default to empty `string` (`""`) unlike the positional parameters. And take a note that you can **only have one** keyword-only argument for each command.
 
 ## Converters
 
