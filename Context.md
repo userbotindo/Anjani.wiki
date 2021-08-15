@@ -19,7 +19,7 @@ Represent a context of a command invoked on.
 
 
 ### Methods:
->  await respond(text=None, *, animation=None, audio=None, document=None, photo=None, video=None, delete_after=None, mode="edit", readact=True, reference=None, **kwargs)
+>  await **respond**(text=None, *, animation=None, audio=None, document=None, photo=None, video=None, delete_after=None, mode="edit", readact=True, reference=None, **kwargs)
 
 Respond to the invoker of the context. This method handle edit and reply. If the bot hasn't send any message it force to use reply method else it will try to edit the last response.
 
@@ -49,7 +49,7 @@ Respond to the invoker of the context. This method handle edit and reply. If the
 ***
 
 
-> await trigger_action(action="typing")
+> await **trigger_action**(action="typing")
 
 Tell the other party that something is happening on your side.
 
@@ -60,7 +60,7 @@ Tell the other party that something is happening on your side.
 ***
 
 
-> async with action(action="typing")
+> async with **action**(action="typing")
 
 Returns a context manager that allows you to send a chat action for an indefinite period of time.
 
