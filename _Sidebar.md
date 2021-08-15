@@ -1,5 +1,5 @@
 ### Must Read!
-1. [Command Handler](https://github.com/userbotindo/Anjani/wiki/Plugin-Base#things-to-remember)
+1. [Commands](https://github.com/userbotindo/Anjani/wiki/Commands)
 2. [Listeners](https://github.com/userbotindo/Anjani/wiki/Plugin-Base#listener-methods)
 3. [Plugins](https://github.com/userbotindo/Anjani/wiki/Plugin-Base)
 4. [HTTP Request](https://github.com/userbotindo/Anjani/wiki/Anjani#using-http-request)
