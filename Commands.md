@@ -179,6 +179,12 @@ async def cmd_test(self, ctx, user: typing.Optional[pyrogram.types.User]):
 ```python
 async def cmd_test(self, ctx, user: typing.Union[pyrogram.types.User, None]):
     # Do something
+
+async def cmd_test(self, ctx, user: typing.Union[None, pyrogram.types.User]):
+    # Do something
+
+async def cmd_test(self, ctx, user: typing.Union[pyrogram.types.User, pyrogram.types.ChatMember]):  # This will only convert to `User`
+    # Do something
 ```
 
 
