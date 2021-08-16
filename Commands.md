@@ -84,10 +84,13 @@ if arg in ("yes", "true", "enable", "on", "1"):
 if arg in ("no", "false", "disable", "off", "0"):
     return False
 ```
+if the bool converter failed to detect the args it will return a `~anjani.error.BadBoolArgument`
+
+#### Callable
 
 Converter also works with any callable that takes a single parameter.
 ```python
-def lower(arg):
+def to_lower(arg):
     return arg.lower()
 
 async def cmd_test(self, ctx, text: to_lower):
@@ -146,6 +149,8 @@ from pyrogram.types import ChatMember
 async def cmd_test(self, ctx, member: ChatMember):
     await ctx.send(f"User joined on {member.joined_date}")
 ```
+> **Note** When our pyrogram converters failes, it will pass a `~anjani.error.ConversionError` or a pyrogram exception based on the converter E.G: `~pyrogram.Errors.PeerIdInvalid`. If you don't want this to happen you can specifiy a default value so the converter will pass the default value instead of `Exception`. E.G: `async def cmd_test(self, ctx, user: Optional[pyrogram.types.User] = None)`
+
 
 You can also use the converter we provide to use in your custom converter:
 ```python
