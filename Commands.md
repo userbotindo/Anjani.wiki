@@ -170,7 +170,7 @@ async def cmd_test(self, ctx, member: UserFullname):
 
 ### Typing
 
-If you're working with type hinting, we have two accepted type hinting [`typing.Union`](https://docs.python.org/3/library/typing.html#typing.Union) and [``typing.Optional`](https://docs.python.org/3/library/typing.html#typing.Optional). But currently we only convert to one of the types with left-to-right priority.
+If you're working with type hinting, we have two accepted type hinting [`typing.Union`](https://docs.python.org/3/library/typing.html#typing.Union) and [`typing.Optional`](https://docs.python.org/3/library/typing.html#typing.Optional). But currently we only convert to one of the types with left-to-right priority.
 
 ```python
 async def cmd_test(self, ctx, user: typing.Optional[pyrogram.types.User]):
