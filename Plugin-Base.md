@@ -27,6 +27,8 @@ example-help : |
   /<some commands> : <usage>
 ```
 
+Then for get the text you can read more at [`here`](https://github.com/userbotindo/Anjani/wiki/String-Translation#example).
+
 ## Commands
 For creating a commands handler go to [this page](https://github.com/userbotindo/Anjani/wiki/Commands)
 
