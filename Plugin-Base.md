@@ -43,7 +43,7 @@ Listener is a methods that automatically called when we got an update either fro
    * `on_chat_action`
    * `on_chat_migrate`
 
-Meanwhile `~Anjani` itself had 4 handlers to interact with your custom plugin:
+Meanwhile `~Anjani` itself had 5 handlers to interact with your custom plugin:
 1. `on_load`
 2. `on_start`
 3. `on_started` This one use 2 parameters the instance of the class `self` and `start_time`: int
