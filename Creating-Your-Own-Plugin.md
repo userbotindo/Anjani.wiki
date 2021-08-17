@@ -35,7 +35,7 @@ and it will respond you message with text the return of that function `My own cu
 
 `~Anjani` Command Handler returns 2 positional arguments:
 1. `self` The instance of the Sub Plugin Class
-2. [`ctx`](https://github.com/userbotindo/Anjani/blob/alpha/new-core/anjani/command.py#L71) The instance of `~command.Context` that constructed for every command the bot received.
+2. [`ctx`](https://github.com/userbotindo/Anjani/wiki/Context) The instance of `~command.Context` that constructed for every command the bot received.
 
 If you want to use or interact with the `~pyrogram.Client` you can use as example below here.
 
