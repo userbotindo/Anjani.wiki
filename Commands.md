@@ -160,7 +160,7 @@ from pyrogram.types import ChatMember
 async def cmd_test(self, ctx, member: ChatMember):
     await ctx.respond(f"User joined on {member.joined_date}")
 ```
-> **Note** When our pyrogram converters failes, it will pass a `~anjani.error.ConversionError` or a pyrogram exception based on the converter E.G: `~pyrogram.Errors.PeerIdInvalid`. If you don't want this to happen you can specifiy a default value so the converter will pass the default value instead of `Exception`. E.G: `async def cmd_test(self, ctx, user: Optional[pyrogram.types.User] = None)`
+> **Note** When our pyrogram converters failes, it will pass a `~anjani.error.ConversionError`. If you don't want this to happen you can specifiy a default value so the converter will pass the default value instead of `Exception`. E.G: `async def cmd_test(self, ctx, user: Optional[pyrogram.types.User] = None)`
 
 
 You can also use the converter we provide to use in your custom converter:
