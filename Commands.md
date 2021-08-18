@@ -27,6 +27,15 @@ async def cmd_hi(self, ctx):
 ```
 so that the command will invoked when a user send a `/hi`.
 
+> `await ctx.respond()` here is the same as `message.reply_text()` with a few modification from us. You can see it [here](https://github.com/userbotindo/Anjani/wiki/Context#methods)
+
+In addition, if the string is the end of the execution, you can just return rhe string from the command handler and we will handle the `ctx.respond()` for you. E.G:
+```python
+async def cmd_hi(self, ctx):
+    return "Hello"
+```
+This will make the bot send the same message as `await ctx.respond("Hello")` above.
+
 
 ## Parameters
 
@@ -34,12 +43,14 @@ Since we create a command with Python function name, we also have argument passi
 
 ### Positional
 
-The most basic parameters is a positional parameter.
+The most basic parameters is a positional parameter. Like the name, positional parameter works by the positional text of the invoker message seperated by space.
 ```python
 async def cmd_test(self, ctx, arg):
     await ctx.respond(arg)
 ```
 ![positional parameters](https://telegra.ph/file/1d61f5e9d6118d457f722.jpg)
+
+![positional parameters 2](https://telegra.ph/file/e08a65e32784f1787d536.jpg)
 
 There are no limitation on this kind of parameter. You can have it as much as you want. The parameter is default to `NoneType` if the command message have no argument. You can also assign a [default value](https://github.com/userbotindo/Anjani/wiki/Commands#default-value) to the parameters.
 
