@@ -1,7 +1,7 @@
 # [Filter](https://docs.pyrogram.org/api/filters)
 You already learn how to create a command handler inside your custom plugins, now lets take a look how to use filter to it's handler.
 
-`~Anjani` have implementation of [Filter](https://github.com/userbotindo/Anjani/blob/alpha/new-core/anjani/filters.py) it's slightly different than built-in Pyrogram Filter. But that doesn't mean you can't combine built-in Pyrogram Filter and Anjani Filter.
+`~Anjani` have implementation of [Filter](https://github.com/userbotindo/Anjani/blob/staging/anjani/filters.py) it's slightly different than built-in Pyrogram Filter. But that doesn't mean you can't combine built-in Pyrogram Filter and Anjani Filter.
 
 Let's take a look.
 ```python
