@@ -6,7 +6,7 @@ It's almost the same like [Motor](https://motor.readthedocs.io/en/stable/) but s
 
 ## Fetching The Database
 
-[~Anjani.db.get_collection()](https://github.com/userbotindo/Anjani/blob/alpha/new-core/anjani/util/db.py#L752)
+[~Anjani.db.get_collection()](https://github.com/userbotindo/Anjani/blob/staging/anjani/util/db.py#L762)
 
 Get collection from the database.
 
