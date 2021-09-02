@@ -52,7 +52,7 @@ Meanwhile `~Anjani` itself had 5 handlers to interact with your custom plugin:
 4. `on_stop`
 5. `on_stopped`
 
-We are trying our best to cover all listener documentation, if you simply confuse just ask us here in issues or simply go to our Telegram group to ask. Here is an example of what Custom Plugin we created [ExamplePlugin](https://github.com/userbotindo/Anjani/blob/alpha/new-core/anjani/custom_plugins/example.py) be sure to experiment on it!
+We are trying our best to cover all listener documentation, if you simply confuse just ask us here in issues or simply go to our Telegram group to ask. Here is an example of what Custom Plugin we created [ExamplePlugin](https://github.com/userbotindo/Anjani/blob/staging/anjani/custom_plugins/example.py) be sure to experiment on it!
 ***
 
 ### On Load Listener
