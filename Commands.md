@@ -145,7 +145,7 @@ We provide a several pyrogram types converter. This converter might be have the 
 2. [`Chat`](https://docs.pyrogram.org/api/types/Chat#pyrogram.types.Chat)
 3. [`ChatMember`](https://docs.pyrogram.org/api/types/ChatMember#pyrogram.types.ChatMember)
 
-Under the hood, those are implemented with Advanced Converter as above. Below are our converter of those pyrogram types:
+Under the hood, those are implemented with [Advanced Converter](https://github.com/userbotindo/Anjani/wiki/Converters) as above. Below are our converter of those pyrogram types:
 
 | Pyrogram Types    | Converter  |
 |-------------|-------------|
