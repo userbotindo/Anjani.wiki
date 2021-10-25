@@ -13,3 +13,4 @@
 4. [Translation](https://github.com/userbotindo/Anjani/wiki/String-Translation)
 5. [Database](https://github.com/userbotindo/Anjani/wiki/Database)
 6. [Creating Your Own Plugin](https://github.com/userbotindo/Anjani/wiki/Creating-Your-Own-Plugin)
+7. [Spam Prediction](https://github.com/userbotindo/Anjani/wiki/Spam-Prediction)
