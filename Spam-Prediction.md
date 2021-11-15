@@ -18,7 +18,4 @@ Spam predictions are simply made as many groups needed protection from people se
 
 Spam Prediction is an **exclusive** plugin for [Anjani](https://github.com/userbotindo/Anjani). Any fork from this repo won't benefit any of spam prediction. The bot will still running well even if it doesn't have this plugin. You might see ` INFO      |  bot          |  Unloading plugin 'SpamPredict' (SpamPrediction) from 'anjani/plugins/spam_prediction.py'` on the log output. You can just ignore it, those log won't affect other plugins. *We might publish our REST API for the spam prediction in the future but we won't give any certainty about this.
 
-**I want to make my own Spam Prediction**
-
-Go ahead, if you want to make your own model that is compatible with our code you can use [Scikit-learn](https://scikit-learn.org/stable/). Wrap your estimator on the [`sklearn.pipeline.Pipeline`](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html), Load it to the [`anjani.plugins.SpamPrediction.model`](https://github.com/userbotindo/Anjani/blob/0817049f3762244fa111e2c8353ed8269d1f3414/anjani/plugins/spam_prediction.py#L57) and it should ready to go. You are free to use the message logs on [SpamPredictionLog](https://t.me/SpamPredictionLog) to train your model.
 
