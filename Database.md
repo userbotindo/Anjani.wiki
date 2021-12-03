@@ -33,7 +33,7 @@ class ExampleDB(plugin.Plugin):
     async def get_data(self, key: str, value: Any) -> MutableMapping[str, Any]:
         return await self.db_collection.find_one({key: value})
 
-    async def cmd_fetchdb(self, ctx: command.Context) -> None:
+    async def cmd_fetchdb(self, ctx: command.Context) -> str:
         data = await self.get_data("chat_id", ctx.chat.id)
         self.log.info(data)
         return "Fetched database complete"
