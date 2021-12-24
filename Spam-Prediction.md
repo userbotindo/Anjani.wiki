@@ -1,6 +1,6 @@
 ### Introduction
 
-Since [cb824c2](https://github.com/userbotindo/Anjani/commit/cb824c2d1d9e35bb1462aab2d6c01dd5cf3536bd) Anjani introduce a Spam prediction plugin using machine learning. At first the prediction process is handled by our private REST API. Then from [e5d853df](https://github.com/userbotindo/Anjani/commit/e5d853dfbdc805459601d453b2aabb084a8004b9) the spam prediction is applied Natively to the bot as the bot chats grow bigger (Handling many message updates) avoiding bottleneck on the API request.
+Since [cb824c2](https://github.com/userbotindo/Anjani/commit/cb824c2d1d9e35bb1462aab2d6c01dd5cf3536bd) Anjani introduce a Spam prediction plugin using machine learning. At first the prediction process is handled by our private REST API. Then from [e5d853df](https://github.com/userbotindo/Anjani/commit/e5d853dfbdc805459601d453b2aabb084a8004b9) the spam prediction is applied Natively to the bot as the bot chats grow bigger (Handling many message updates) avoiding bottleneck on the API request. But the model is still in private.
 
 Spam predictions are simply made as many groups needed protection from people sending spam messages. The bot will protect the group from spam immediately when it detect a spam message. It will automatically delete the message that have a high probability for being a spam message. 
 
