@@ -44,6 +44,7 @@ Listener is a methods that automatically called when we got an update either fro
    * `on_message`
    * `on_chat_action`
    * `on_chat_migrate`
+   * `on_chat_member_update`
 
 Meanwhile `~Anjani` itself had 5 handlers to interact with your custom plugin:
 1. `on_load`
@@ -143,6 +144,26 @@ class ExamplePlugin(plugin.Plugin):
         )
 ```
 It is recommended that you follow what we wrote here, but you can try out different way if you know what you are doing.
+
+
+### On Chat Member Update Listener
+
+This `Coroutine` function is used for detecting a chat member update eg: Promoted or demoted admins. This method takes 3 parameters. The instance of the class, and two [~pyrogram.types.ChatMemberUpdated](https://docs.pyrogram.org/api/types/ChatMemberUpdated#pyrogram.types.ChatMemberUpdated) object.
+
+**Parameters:**
+
+- **update** (`~pyrogram.types.ChatMemberUpdated`) - ChatMemberUpdated object
+
+```python
+from anjani import plugin
+
+
+class ExamplePlugin(plugin.Plugin):
+
+    async def on_chat_action(self, update: ChatMemberUpdated) -> None:
+        await self.bot.client.send_message(update.chat.id, "There is an updated chat member")
+```
+
 
 ### On Message Listener
 
