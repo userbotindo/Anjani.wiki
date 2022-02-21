@@ -148,7 +148,7 @@ It is recommended that you follow what we wrote here, but you can try out differ
 
 ### On Chat Member Update Listener
 
-This `Coroutine` function is used for detecting a chat member update eg: Promoted or demoted admins. This method takes 3 parameters. The instance of the class, and two [~pyrogram.types.ChatMemberUpdated](https://docs.pyrogram.org/api/types/ChatMemberUpdated#pyrogram.types.ChatMemberUpdated) object.
+This `Coroutine` function is used for detecting a chat member update eg: Promoted or demoted admins. This method takes 2 parameters. The instance of the class and [~pyrogram.types.ChatMemberUpdated](https://docs.pyrogram.org/api/types/ChatMemberUpdated#pyrogram.types.ChatMemberUpdated) object.
 
 **Parameters:**
 
