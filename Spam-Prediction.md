@@ -1,6 +1,6 @@
 ### Introduction
 
-Since [cb824c2](https://github.com/userbotindo/Anjani/commit/cb824c2d1d9e35bb1462aab2d6c01dd5cf3536bd) Anjani introduce a Spam prediction plugin using machine learning. At first the prediction process is handled by our private REST API. Then from [e5d853df](https://github.com/userbotindo/Anjani/commit/e5d853dfbdc805459601d453b2aabb084a8004b9) the spam prediction is applied Natively to the bot as the bot chats grow bigger (Handling many message updates) avoiding bottleneck on the API request. But the model is still in private.
+Since [cb824c2](https://github.com/userbotindo/Anjani/commit/cb824c2d1d9e35bb1462aab2d6c01dd5cf3536bd) Anjani introduce a Spam prediction plugin using machine learning. At first the prediction process is handled by our private REST API. Then from [e5d853df](https://github.com/userbotindo/Anjani/commit/e5d853dfbdc805459601d453b2aabb084a8004b9) the spam prediction is applied Natively to the bot as the bot chats grow bigger (Handling many message updates) avoiding bottleneck on the API request. The model itself is not open for public (*we currently have no intention to make it public).
 
 Spam predictions are simply made as many groups needed protection from people sending spam messages. The bot will protect the group from spam immediately when it detect a spam message. It will automatically delete the message that have a high probability for being a spam message. 
 
@@ -16,6 +16,6 @@ Spam predictions are simply made as many groups needed protection from people se
 
 **How can I use the Spam prediction on my fork?**
 
-Spam Prediction is an **exclusive** plugin for [Anjani](https://github.com/userbotindo/Anjani). Any fork from this repo won't benefit any of spam prediction. The bot will still running well even if it doesn't have this plugin. You might see ` INFO      |  bot          |  Unloading plugin 'SpamPredict' (SpamPrediction) from 'anjani/plugins/spam_prediction.py'` on the log output. You can just ignore it, those log won't affect other plugins. *We might publish our REST API for the spam prediction in the future but we won't give any certainty about this.
+Spam Prediction is an **exclusive** plugin for [Anjani](https://t.me/dAnjani_bot). Any fork from this repo won't benefit any of spam prediction. The bot will still running well even if it doesn't have this plugin. You might see ` INFO      |  bot          |  Unloading plugin 'SpamPredict' (SpamPrediction) from 'anjani/plugins/spam_prediction.py'` on the log output. You can just ignore it, those log won't affect other plugins. *We might publish our REST API for the spam prediction in the future but we won't give any certainty about this.
 
 
