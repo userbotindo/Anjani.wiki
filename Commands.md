@@ -95,7 +95,13 @@ if arg in ("yes", "true", "enable", "on", "1"):
 if arg in ("no", "false", "disable", "off", "0"):
     return False
 ```
-if the bool converter failed to detect the args it will return a `~anjani.error.BadBoolArgument`
+So later you can have the code
+```python
+async def cmd_test(self, ctx, is_true: bool):
+    if is_true:
+        # do something
+```
+If the bool converter failed to detect the args it will return an exception `~anjani.error.BadBoolArgument`
 
 #### Callable
 
@@ -113,7 +119,7 @@ You are free to modify an argument on that function. You also have a choice to u
 
 ## Advanced Converter
 
-Sometimes the basic converter doesn't have enough information you need. For example you need the `command.Context`. In that case we provide a [`Converter`](https://github.com/userbotindo/Anjani/blob/b4362ba2faf1bf9e22955d50a072436c2fa60ee6/anjani/util/converter.py#L31) class to do all that jobs. Defining a a custom converter of this require to have the `Converter.__call__` method and this must be an Asynchronous method.
+Sometimes the basic converter doesn't have enough information you need. For example you need the `command.Context`. In that case we provide a [`Converter`](https://github.com/userbotindo/Anjani/blob/b4362ba2faf1bf9e22955d50a072436c2fa60ee6/anjani/util/converter.py#L31) class to do all that jobs. Defining a a custom converter of this require to have the **Asynchronous** `Converter.__call__` method.
 
 
 An example of advanced converter:
@@ -160,7 +166,7 @@ from pyrogram.types import ChatMember
 async def cmd_test(self, ctx, member: ChatMember):
     await ctx.respond(f"User joined on {member.joined_date}")
 ```
-> **Note** When our pyrogram converters failes, it will pass a `~anjani.error.ConversionError`. If you don't want this to happen you can specifiy a default value so the converter will pass the default value instead of `Exception`. E.G: `async def cmd_test(self, ctx, user: Optional[pyrogram.types.User] = None)`
+> **Note** When our pyrogram converters failes, it will pass an exception `~anjani.error.ConversionError`. If you don't want this to happen you can specifiy a default value so the converter will pass the default value instead of `Exception`. E.G: `async def cmd_test(self, ctx, user: Optional[pyrogram.types.User] = None)`
 
 
 You can also use the converter we provide to use in your custom converter:
@@ -175,7 +181,7 @@ class UserFullname(converter.UserConverter):
 
 
 async def cmd_test(self, ctx, member: UserFullname):
-    await ctx.respond(f"User joined on {member.joined_date}")
+    await ctx.respond(f"User full name: {member.fullname}")
 ```
 
 
@@ -205,4 +211,21 @@ If you want to have a default value apart from the default value we provide (`No
 ```python
 async def cmd_test(self, ctx, number: int = 0):
     # Do something
+```
+
+***
+
+### Important notes
+
+By default, the Converter exception is not raised and passed to the args. If the args have the default value set it will overwrite the exception.
+
+For example
+```python
+# input command -> /test hi
+
+async def cmd_test(self, ctx, val: bool):  # val here will be ~anjani.error.BadBoolArgument
+    # do something
+
+async def cmd_test(self, ctx, val: bool = false):  # val here will be false even if the conversion is failed
+    # do something
 ```
