@@ -1,1 +1,1 @@
-## Anjani documentation have been moved [here](https://userbotindo.com/docs/home).
+## Anjani documentation have been moved [here](https://userbotindo.com/anjani/docs/home).
